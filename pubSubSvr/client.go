@@ -75,14 +75,8 @@ func startClient(
 
 	clt.logger.Info("connection received", netAddrAttr(clt.conn))
 
-	var wg sync.WaitGroup
-
-	wg.Add((2))
-
-	go clt.reader(&wg)
-	go clt.writer(&wg)
-
-	wg.Wait()
+	go clt.reader()
+	go clt.writer()
 
 	clt.connected = true
 }
@@ -100,10 +94,8 @@ func (clt *client) readMsg() (pusu.Message, error) {
 
 // reader reads from the connection repeatedly and handles the messages
 // received.
-func (clt *client) reader(wg *sync.WaitGroup) {
+func (clt *client) reader() {
 	clt.logger.Info("reader started")
-
-	wg.Done()
 
 Loop:
 	for {
@@ -142,10 +134,8 @@ Loop:
 }
 
 // writer listens on a channel and writes the messages to the client
-func (clt *client) writer(wg *sync.WaitGroup) {
+func (clt *client) writer() {
 	clt.logger.Info("writer started")
-
-	wg.Done()
 
 Loop:
 	for msg := range clt.sendChan {

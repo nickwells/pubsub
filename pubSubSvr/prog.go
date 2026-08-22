@@ -276,8 +276,7 @@ func logStatus(prog *prog, msgTypeCount map[pusu.MsgType]int, subsCount int) {
 			continue
 		}
 
-		attrs = append(attrs,
-			slog.Int((mt).String(), msgTypeCount[mt]))
+		attrs = append(attrs, slog.Int(mt.String(), msgTypeCount[mt]))
 	}
 
 	counts := slog.Group("msgType", attrs...)
